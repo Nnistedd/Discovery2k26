@@ -1,0 +1,225 @@
+╔═══════════════════════════════════════════════════════════════════════════════════╗
+║                    🎨 LUXDEV - PARAMÈTRES D'APPARENCE                             ║
+╠═══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                   ║
+║  ← Retour aux paramètres                                                         ║
+║                                                                                   ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐     ║
+║  │  🎨  Apparence                                                          │     ║
+║  │      Personnalisez l'interface selon vos préférences                    │     ║
+║  └─────────────────────────────────────────────────────────────────────────┘     ║
+║                                                                                   ║
+║  ┌─────────────────────────────────────┐  ┌──────────────────────────────────┐  ║
+║  │  CONTRÔLES (2/3)                    │  │  APERÇU EN TEMPS RÉEL (1/3)     │  ║
+║  │                                     │  │                                  │  ║
+║  │  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │  │  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │  ║
+║  │  ┃ ✨ Thème d'affichage         ┃  │  │  ┃ Aperçu en temps réel      ┃  │  ║
+║  │  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │  │  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │  ║
+║  │                                     │  │                                  │  ║
+║  │  ┌─────────┐ ┌─────────┐ ┌──────┐  │  │  ┌──────────────────────────┐  │  ║
+║  │  │ ☀️ Clair │ │ 🌙 Sombre│ │ 🖥️ Auto│  │  │  Carte exemple           │  ║
+║  │  │    ✓    │ │         │ │      │  │  │  │  ─────────────────       │  ║
+║  │  └─────────┘ └─────────┘ └──────┘  │  │  │  Texte secondaire avec   │  ║
+║  │                                     │  │  │  bon contraste...        │  ║
+║  │  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │  │  │                          │  ║
+║  │  ┃ 🎨 Couleur principale        ┃  │  │  │  [Primaire] [Secondaire] │  ║
+║  │  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │  │  │                          │  ║
+║  │                                     │  │  │  ┌──────────────────┐    │  ║
+║  │  ┌───────────────────────────────┐  │  │  │  │ ▂▅▇ Graphique ▇▅▂│    │  ║
+║  │  │ 🔵 Bleu Professionnel     ✓  │  │  │  │  └──────────────────┘    │  ║
+║  │  │ Classique et fiable          │  │  │  └──────────────────────────┘  │  ║
+║  │  └───────────────────────────────┘  │  │                                  │  ║
+║  │                                     │  │  Éléments d'interface            │  ║
+║  │  ┌───────────────────────────────┐  │  │  ┌────────┬────────┬──────┐   │  ║
+║  │  │ 🟣 Violet Créatif             │  │  │  │Primaire│Succès  │Alerte│   │  ║
+║  │  │ Innovant et moderne          │  │  │  └────────┴────────┴──────┘   │  ║
+║  │  └───────────────────────────────┘  │  │                                  │  ║
+║  │                                     │  │  💡 Les modifications sont       │  ║
+║  │  ┌───────────────────────────────┐  │  │     appliquées instantanément   │  ║
+║  │  │ 🟢 Vert Éco                   │  │  │                                  │  ║
+║  │  │ Apaisant et naturel          │  │  └──────────────────────────────────┘  ║
+║  │  └───────────────────────────────┘  │                                       ║
+║  │                                     │                                       ║
+║  │  ┌───────────────────────────────┐  │                                       ║
+║  │  │ 🔴 Rouge Dynamique            │  │                                       ║
+║  │  │ Énergique et impactant       │  │                                       ║
+║  │  └───────────────────────────────┘  │                                       ║
+║  │                                     │                                       ║
+║  │  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │                                       ║
+║  │  ┃ Réinitialiser le thème       ┃  │                                       ║
+║  │  ┃ Revenir aux paramètres par   ┃  │                                       ║
+║  │  ┃ défaut                        ┃  │                                       ║
+║  │  ┃                               ┃  │                                       ║
+║  │  ┃            [🔄 Réinitialiser] ┃  │                                       ║
+║  │  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │                                       ║
+║  │                                     │                                       ║
+║  └─────────────────────────────────────┘                                       ║
+║                                                                                   ║
+╚═══════════════════════════════════════════════════════════════════════════════════╝
+
+FONCTIONNALITÉS CLÉS
+═══════════════════════
+
+✅ Sélection de thème (Clair/Sombre/Automatique)
+✅ 4 palettes de couleurs professionnelles
+✅ Aperçu en temps réel sur la droite
+✅ Application instantanée des changements
+✅ Bouton de réinitialisation
+✅ Navigation fluide avec bouton retour
+✅ Responsive desktop/tablette/mobile
+✅ Support complet du dark mode
+✅ Persistance automatique dans localStorage
+✅ Toasts de confirmation pour chaque action
+
+NAVIGATION
+═════════
+
+1. Cliquez sur "Paramètres" dans la sidebar
+2. Sélectionnez l'onglet "Apparence" ✨
+3. Choisissez votre thème (Clair/Sombre/Auto)
+4. Sélectionnez votre couleur principale
+5. Visualisez l'aperçu en temps réel
+6. Les changements sont sauvegardés automatiquement
+
+ONGLETS PARAMÈTRES
+═════════════════
+
+┌─────────────────────────────────────┐
+│ [ Général ] [ ✨ Apparence ]        │
+├─────────────────────────────────────┤
+│                                     │
+│  GÉNÉRAL :                          │
+│  • Langue (FR, EN, DE, ES)          │
+│  • Assistant IA                     │
+│  • Notifications Push               │
+│  • Notifications Email              │
+│                                     │
+│  APPARENCE :                        │
+│  • Thème d'affichage                │
+│  • Couleur principale               │
+│  • Aperçu en temps réel             │
+│  • Réinitialisation                 │
+│                                     │
+└─────────────────────────────────────┘
+
+PALETTES DE COULEURS
+════════════════════
+
+🔵 BLEU PROFESSIONNEL
+   Couleur : #2563eb
+   Usage : Classique et fiable
+   Recommandé pour : Bureau, présentations
+
+🟣 VIOLET CRÉATIF
+   Couleur : #8b5cf6
+   Usage : Innovant et moderne
+   Recommandé pour : Créatifs, design
+
+🟢 VERT ÉCO
+   Couleur : #10b981
+   Usage : Apaisant et naturel
+   Recommandé pour : Environnement détendu
+
+🔴 ROUGE DYNAMIQUE
+   Couleur : #ef4444
+   Usage : Énergique et impactant
+   Recommandé pour : Urgence, action
+
+APERÇU EN TEMPS RÉEL
+════════════════════
+
+L'aperçu montre :
+• Une carte d'exemple avec texte
+• Boutons primaires et secondaires
+• Un mini graphique coloré
+• Des badges de statuts
+• Les contrastes et la lisibilité
+
+Tout est mis à jour instantanément
+quand vous changez un paramètre !
+
+RESPONSIVE DESIGN
+════════════════
+
+Desktop (1440px+)
+┌────────────────────────────────────┐
+│ [2/3 Contrôles] [1/3 Aperçu]      │
+└────────────────────────────────────┘
+
+Tablette (768px - 1440px)
+┌────────────────────────────────────┐
+│ [Contrôles empilés]                │
+│ [Aperçu en bas]                    │
+└────────────────────────────────────┘
+
+Mobile (<768px)
+┌────────────────────────────────────┐
+│ [Contrôles full width]             │
+│ [Aperçu full width en bas]         │
+└────────────────────────────────────┘
+
+MESSAGES DE FEEDBACK
+════════════════════
+
+Lors de changement de thème :
+🎨 Thème "Clair" appliqué
+
+Lors de changement de couleur :
+✨ Couleur "Bleu Professionnel" appliquée
+
+Lors de réinitialisation :
+🔄 Thème réinitialisé aux valeurs par défaut
+
+PERSISTANCE DES DONNÉES
+═══════════════════════
+
+Stockage : localStorage
+Clé : luxdev_settings
+Format : JSON
+
+Exemple :
+{
+  "language": "fr",
+  "theme": "light",
+  "colorScheme": "blue",
+  "aiAssistant": true,
+  ...
+}
+
+Les paramètres persistent :
+✅ Entre les sessions
+✅ Après déconnexion
+✅ Après fermeture du navigateur
+✅ Sur le même appareil
+
+ACCESSIBILITÉ
+═════════════
+
+✅ Contrastes respectés (WCAG AA)
+✅ Focus states clairs
+✅ Descriptions pour screen readers
+✅ Navigable au clavier
+✅ Support du mode haute contraste
+
+PERFORMANCE
+═══════════
+
+✅ Chargement instantané
+✅ Aucun délai sur les changements
+✅ Optimisé pour mobile
+✅ Aucune requête serveur
+✅ Léger (< 100KB total)
+
+VERSION
+═══════
+
+Version actuelle : 1.1.0
+Date : Janvier 2026
+Auteur : LuxDev Development Team
+
+Pour plus d'informations :
+• Guide technique : /APPEARANCE_SETTINGS.md
+• Guide rapide : /QUICKSTART_APPEARANCE.md
+• Changelog : /CHANGELOG.md
+
+═════════════════════════════════════════════════════════════════════════════════════
