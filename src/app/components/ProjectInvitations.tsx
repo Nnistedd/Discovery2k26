@@ -100,7 +100,8 @@ export function ProjectInvitations({
         admin.id,
         currentUser.name,
         project.name,
-        invitation.id
+        invitation.id,
+        inviteForm.accessLevel
       );
 
       toast.success(`✅ Invitation envoyée à ${admin.name}`);
@@ -519,9 +520,17 @@ export function ProjectInvitations({
                   </div>
                 )}
                 {invitation.accessLevel === 'full-access' && (
-                  <div className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400">
-                    <Shield className="w-4 h-4" />
-                    <span>Accès complet</span>
+                  <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-3 mt-3">
+                    <div className="flex items-start gap-2">
+                      <Shield className="w-4 h-4 text-green-600 dark:text-green-400 mt-0.5" />
+                      <div className="text-sm text-green-800 dark:text-green-200">
+                        <p className="font-semibold mb-1">Accès complet - Admin collaborateur</p>
+                        <p className="text-xs">
+                          En acceptant, vous deviendrez participant au projet avec les mêmes droits que l'admin principal :
+                          création/modification de livrables, gestion des collaborateurs, modification du projet.
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>

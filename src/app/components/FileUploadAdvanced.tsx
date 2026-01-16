@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Upload, FileCheck, AlertCircle, X, FileText, Loader2, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
-import { validateFile, uploadFile, formatFileSize, getFormatDescription, type FileValidationResult } from '@/lib/file-validation';
+import { validateFile, formatFileSize, getFormatDescription, type FileValidationResult } from '@/lib/file-validation';
 import { analyzeDocument, type DocumentAnalysis } from '@/lib/ai-service';
+import { storeFile } from '@/lib/file-storage';
 
 interface FileUploadAdvancedProps {
   deliverableId: string;
@@ -69,23 +70,34 @@ export function FileUploadAdvanced({
   const handleUpload = async (file: File, docAnalysis: DocumentAnalysis) => {
     setCurrentStep('uploading');
 
-    const uploadPath = `${deliverableId}/${Date.now()}-${file.name}`;
-    
-    const result = await uploadFile(file, uploadPath, (progress) => {
-      setUploadProgress(progress);
-    });
+    try {
+      // Simuler la progression
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 10;
+        setUploadProgress(progress);
+        if (progress >= 90) {
+          clearInterval(progressInterval);
+        }
+      }, 100);
 
-    if (result.success && result.url) {
+      // Stocker le fichier en base64
+      const fileId = await storeFile(file, deliverableId);
+      
+      // Compléter la progression
+      clearInterval(progressInterval);
+      setUploadProgress(100);
+
       setCurrentStep('complete');
       toast.success('✅ Fichier uploadé avec succès !');
       
       // Informer le composant parent
       setTimeout(() => {
-        onUploadComplete(result.url!, file.name, docAnalysis);
+        onUploadComplete(fileId, file.name, docAnalysis);
       }, 1500);
-    } else {
+    } catch (error: any) {
       setCurrentStep('error');
-      toast.error(result.error || 'Erreur lors de l\'upload');
+      toast.error(error.message || 'Erreur lors de l\'upload');
     }
   };
 

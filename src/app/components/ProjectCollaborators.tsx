@@ -130,7 +130,8 @@ export function ProjectCollaborators({
         selectedAdmin.id,
         currentUser.name,
         project.name,
-        invitation.id
+        invitation.id,
+        selectedAccessLevel
       );
 
       toast.success(`✅ Invitation envoyée à ${selectedAdmin.name}`);
@@ -452,7 +453,7 @@ export function ProjectCollaborators({
                       <div className="flex flex-col items-start">
                         <span className="font-medium">Lecture seule</span>
                         <span className="text-xs text-slate-500">
-                          Peut voir le projet et les livrables
+                          Peut consulter le projet et télécharger les fichiers
                         </span>
                       </div>
                     </div>
@@ -461,9 +462,9 @@ export function ProjectCollaborators({
                     <div className="flex items-center space-x-2">
                       <Edit className="w-4 h-4" />
                       <div className="flex flex-col items-start">
-                        <span className="font-medium">Accès complet</span>
+                        <span className="font-medium">Accès complet (Admin collaborateur)</span>
                         <span className="text-xs text-slate-500">
-                          Peut modifier le projet et créer/modifier des livrables
+                          Mêmes droits que l'admin principal du projet
                         </span>
                       </div>
                     </div>
@@ -476,12 +477,33 @@ export function ProjectCollaborators({
               <CardContent className="p-4">
                 <div className="flex items-start space-x-2">
                   <AlertCircle className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                  <div className="text-xs text-blue-700 space-y-1">
+                  <div className="text-xs text-blue-700 space-y-2">
                     <p className="font-medium">À propos des permissions :</p>
-                    <ul className="list-disc pl-4 space-y-1">
-                      <li><strong>Lecture seule</strong> : Consultation du projet et téléchargement de fichiers uniquement</li>
-                      <li><strong>Accès complet</strong> : Toutes les actions sauf la suppression du projet</li>
-                    </ul>
+                    <div className="space-y-2">
+                      <div>
+                        <p className="font-semibold">📖 Lecture seule :</p>
+                        <ul className="list-disc pl-4 space-y-1 mt-1">
+                          <li>Consulter les informations du projet</li>
+                          <li>Voir la liste de tous les livrables</li>
+                          <li>Télécharger les fichiers uploadés</li>
+                          <li>Accéder à l'historique et aux analyses</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="font-semibold">✏️ Accès complet (Admin collaborateur) :</p>
+                        <ul className="list-disc pl-4 space-y-1 mt-1">
+                          <li>Toutes les permissions de lecture seule</li>
+                          <li>Créer et modifier des livrables</li>
+                          <li>Définir les dates limites et formats</li>
+                          <li>Assigner des livrables aux clients</li>
+                          <li>Inviter d'autres admins au projet</li>
+                          <li>Modifier les informations du projet</li>
+                        </ul>
+                        <p className="text-xs text-blue-600 mt-2 italic">
+                          ⚠️ Avec l'accès complet, l'admin invité devient participant au projet avec les mêmes droits que vous.
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </CardContent>

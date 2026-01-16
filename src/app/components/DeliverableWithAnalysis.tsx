@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FileText, Download, Eye, ChevronDown, ChevronUp } from 'lucide-react';
 import { type Deliverable } from '@/lib/local-db';
+import { downloadStoredFile } from '@/lib/file-storage';
 import { AIAnalysisCard } from '@/app/components/AIAnalysisCard';
 import { toast } from 'sonner';
 
@@ -100,10 +101,7 @@ export function DeliverableWithAnalysis({
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  const link = document.createElement('a');
-                  link.href = deliverable.fileUrl;
-                  link.download = deliverable.fileName || 'fichier';
-                  link.click();
+                  downloadStoredFile(deliverable.fileUrl, deliverable.fileName || 'fichier');
                   toast.success(`📥 Téléchargement démarré`);
                 }}
                 className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors"

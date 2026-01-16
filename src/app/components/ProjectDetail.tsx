@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, Upload, Download, CheckCircle, Clock, AlertTriangle, Calendar, FileText, Users, Settings, Info, FolderOpen, User, Trash2, Archive } from 'lucide-react';
 import { ProjectCollaborators } from '@/app/components/ProjectCollaborators';
 import { getUsers, getProject, getDeliverables, getSectors, updateProject, deleteProject } from '@/lib/local-db';
+import { downloadStoredFile } from '@/lib/file-storage';
 import { toast } from 'sonner';
 import { Button } from '@/app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/app/components/ui/card';
@@ -194,8 +195,16 @@ export function ProjectDetail({ onNavigate, role, currentUser, projectId }: Proj
 
   // Télécharger un fichier
   const handleDownloadFile = (fileUrl: string, fileName: string) => {
-    toast.success(`Téléchargement de ${fileName} en cours...`);
-    // Simulation du téléchargement
+    try {
+      const link = document.createElement('a');
+      link.href = fileUrl;
+      link.download = fileName;
+      link.click();
+      toast.success(`📥 Téléchargement de "${fileName}" démarré`);
+    } catch (error) {
+      console.error('Erreur téléchargement:', error);
+      toast.error('Erreur lors du téléchargement');
+    }
   };
 
   if (loading) {
@@ -650,11 +659,35 @@ export function ProjectDetail({ onNavigate, role, currentUser, projectId }: Proj
                               Upload
                             </Button>
                           )}
-                          {deliverable.status !== 'pending' && deliverable.fileUrl && (
+                          {deliverable.fileUrl && (role === 'super-admin' || role === 'admin') && (
                             <Button 
                               size="sm" 
                               variant="outline"
-                              onClick={() => handleDownloadFile(deliverable.fileUrl, deliverable.fileName)}
+                              onClick={async () => {
+                                const success = downloadStoredFile(deliverable.fileUrl);
+                                if (success) {
+                                  toast.success(`📥 Téléchargement de "${deliverable.fileName}" démarré`);
+                                } else {
+                                  toast.error('Fichier introuvable. Il a peut-être été supprimé.');
+                                }
+                              }}
+                            >
+                              <Download className="w-3 h-3 mr-1" />
+                              Télécharger
+                            </Button>
+                          )}
+                          {deliverable.fileUrl && deliverable.status !== 'pending' && role === 'client' && (
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={async () => {
+                                const success = downloadStoredFile(deliverable.fileUrl);
+                                if (success) {
+                                  toast.success(`📥 Téléchargement de "${deliverable.fileName}" démarré`);
+                                } else {
+                                  toast.error('Fichier introuvable. Il a peut-être été supprimé.');
+                                }
+                              }}
                             >
                               <Download className="w-3 h-3 mr-1" />
                               Télécharger

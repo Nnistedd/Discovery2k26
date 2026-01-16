@@ -14,6 +14,7 @@ import {
 } from '@/lib/local-db';
 import { validateFile, getFormatDescription, formatFileSize } from '@/lib/file-validation';
 import { notifyFileUpload } from '@/lib/notification-service';
+import { storeFile, downloadStoredFile } from '@/lib/file-storage';
 import { FileUploadAdvanced } from '@/app/components/FileUploadAdvanced';
 import { type DocumentAnalysis } from '@/lib/ai-service';
 import { toast } from 'sonner';
@@ -519,15 +520,33 @@ export function DeliverablesManagement({ onNavigate, userRole }: DeliverablesMan
                             <Upload className="w-4 h-4" />
                           </button>
                         )}
-                        {/* Bouton Download - pour tous les fichiers uploadés et tous les rôles */}
-                        {deliverable.status !== 'pending' && deliverable.fileUrl && (
+                        {/* Bouton Download - pour tous les admins/super-admins si fichier uploadé */}
+                        {deliverable.fileUrl && (userRole === 'super-admin' || userRole === 'admin') && (
                           <button
-                            onClick={() => {
-                              const link = document.createElement('a');
-                              link.href = deliverable.fileUrl;
-                              link.download = deliverable.fileName || 'fichier';
-                              link.click();
-                              toast.success(`📥 Téléchargement de "${deliverable.fileName}" démarré`);
+                            onClick={async () => {
+                              const success = downloadStoredFile(deliverable.fileUrl);
+                              if (success) {
+                                toast.success(`📥 Téléchargement de "${deliverable.fileName}" démarré`);
+                              } else {
+                                toast.error('Fichier introuvable. Il a peut-être été supprimé.');
+                              }
+                            }}
+                            className="p-2 text-sm text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                            title="Télécharger"
+                          >
+                            <Download className="w-4 h-4" />
+                          </button>
+                        )}
+                        {/* Bouton Download pour les clients - seulement si fichier uploadé et non pending */}
+                        {deliverable.fileUrl && deliverable.status !== 'pending' && userRole === 'client' && (
+                          <button
+                            onClick={async () => {
+                              const success = downloadStoredFile(deliverable.fileUrl);
+                              if (success) {
+                                toast.success(`📥 Téléchargement de "${deliverable.fileName}" démarré`);
+                              } else {
+                                toast.error('Fichier introuvable. Il a peut-être été supprimé.');
+                              }
                             }}
                             className="p-2 text-sm text-green-600 hover:bg-green-50 rounded-lg transition-colors"
                             title="Télécharger"
